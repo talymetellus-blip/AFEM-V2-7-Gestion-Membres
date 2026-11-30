@@ -351,7 +351,7 @@ function cancelTransaction(id){const t=db.transactions.find(x=>x.id===id);if(!t|
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(!b)return;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.page));});
 document.getElementById('memberForm').addEventListener('submit',async e=>{
  e.preventDefault();const pin=document.getElementById('memberPin').value;
- if(!/^\\d{4}$/.test(pin)){alert('Kòd manm nan dwe gen egzakteman 4 chif.');return;}
+if(!/^[0-9]{4}$/.test(pin)){alert('PIN lan dwe gen 4 chif.');return;}
  const phone=document.getElementById('memberPhone').value.trim(),name=document.getElementById('memberName').value.trim();
  try{
   const {data,error}=await supabaseClient.functions.invoke('smooth-service',{body:{action:'create_member',phone,name,pin}});
