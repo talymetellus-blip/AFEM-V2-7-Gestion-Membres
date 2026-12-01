@@ -108,8 +108,7 @@ const loginButton = document.getElementById("loginButton");
 function showLoginError(message){ loginError.textContent = message; loginError.classList.remove("hidden"); }
 async function verifyAdminSession(session){
   if(!session){ loginGate.classList.remove("hidden"); appShell.classList.add("hidden"); return false; }
-  const { data, error } = await supabaseClient.rpc("is_afem_admin");
-  if(error || data !== true){
+  const { data, error } = await supabaseClient.rpc("is_afem_admconst {data,error}=await supabaseClient.functions.invoke('smooth-service',{body:{action:'create_member',phone,full_name:name,pin}});{
     await supabaseClient.auth.signOut();
     loginGate.classList.remove("hidden"); appShell.classList.add("hidden");
     showLoginError(error ? "Vérification administrateur impossible : " + error.message : "Ce compte n’a pas les droits administrateur AFEM.");
